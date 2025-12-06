@@ -1,23 +1,33 @@
 extends layout
 
 block content
-  h1= title
-  p Welcome to #{title}
-  ol
-  each val in todos
-    li
-      span= val.task + ' - '
-      if val.completed > 0
-        span Completed
-      else
-        pan Not Completed
-      form(method='POST' action='/delete')
-        input(type='hidden', name='id', value=val.id)
-        button(type='submit') Delete
+  section.hero
+    .hero-text
+      h1 Warm donuts. Cozy vibes. Downtown since 1992.
+      p.
+        Welcome to Downtown Donuts – your neighborhood spot for fresh donuts,
+        rich coffee, and friendly faces. Order ahead through your favorite
+        delivery apps or swing by and say hi.
+      .hero-actions
+        a.btn-primary(href="/menu") View our menu
+        a.btn-secondary(href="#online-ordering") Order online
+    .hero-image
+      img.hero-donut(src="/images/donut.jpg" alt="Donut")
 
-  hr
-  h2 Add a new task
-  form(method='POST' action='/create')
-    label(for='task') Task:
-    input(type='text', name='task', id='task', required)
-    button(type='submit') Create Task
+
+  section#online-ordering.section
+    h2 Order your favorites online
+    p.
+      We’ve partnered with popular delivery services so you can enjoy Downtown
+      Donuts wherever you are.
+    ul.delivery-links
+      li
+        a(href="https://www.ubereats.com" target="_blank" rel="noopener") UberEats
+      li
+        a(href="https://www.doordash.com" target="_blank" rel="noopener") DoorDash
+      li
+        a(href="https://www.grubhub.com" target="_blank" rel="noopener") Grubhub
+    p.small-text
+      | Links above are placeholders for this prototype and can be replaced
+      | with live ordering URLs.
+

@@ -1,0 +1,31 @@
+extends layout
+
+block content
+  section.section
+    h1 Share your thoughts
+    p.
+      Have feedback, flavor ideas, or a favorite Downtown Donuts memory?
+      Leave us a note below.
+
+    form.comment-form(method="POST" action="/comments")
+      .form-row
+        label(for="name") Name
+        input#name(type="text" name="name" required placeholder="Your name")
+      .form-row
+        label(for="message") Comment
+        textarea#message(name="message" rows="4" required placeholder="Your comment...")
+
+      button.btn-primary(type="submit") Post comment
+
+  if comments && comments.length
+    section.section
+      h2 Recent comments
+      ul.comment-list
+        each c in comments
+          li.comment
+            h3.comment-author= c.name
+            p.comment-message= c.message
+            p.comment-meta= c.created_at.toLocaleString ? c.created_at.toLocaleString() : c.created_at
+  else
+    section.section
+      p.small-text No comments yet. Be the first to say hello!

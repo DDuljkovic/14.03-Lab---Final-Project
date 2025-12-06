@@ -1,7 +1,23 @@
 doctype html
-html
+html(lang="en")
   head
-    title= title
-    link(rel='stylesheet', href='/stylesheets/style.css')
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title Downtown Donuts | #{title}
+    link(rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italianno&family=Montserrat:wght@400;600&display=swap")
+    link(rel="stylesheet" href="/stylesheets/style.css")
   body
-    block content
+    header.site-header
+      .brand
+        a.logo(href="/") Downtown Donuts
+        span.tagline Since 1992
+      nav.main-nav
+        a(href="/") Home
+        a(href="/menu") Menu
+        a(href="/about") About Us
+        a(href="/comments") Comments
+    main
+      block content
+    footer.site-footer
+      p &copy; #{new Date().getFullYear()} Downtown Donuts · Downtown Community · Fresh daily
+      p.small-text Prototype site for CS208 · Not an actual ordering page.

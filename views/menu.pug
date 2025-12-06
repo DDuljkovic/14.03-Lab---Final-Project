@@ -1,0 +1,31 @@
+extends layout
+
+block content
+  section.section
+    h1 Our Menu
+    p.
+      Here’s a sample of what we serve every day at Downtown Donuts.
+      Final menu items and pricing will be provided by the client.
+
+    .menu-grid
+      .menu-column
+        h2 Donuts
+        each item in donuts
+          article.menu-item
+            h3= item.name
+            p.menu-desc= item.description
+            p.menu-price= item.price
+      .menu-column
+        h2 Coffee & Drinks
+        each item in drinks
+          article.menu-item
+            h3= item.name
+            p.menu-desc= item.description
+            p.menu-price= item.price
+
+  section.section.highlight
+    h2 Catering & Bulk Orders
+    p.
+      Need donuts for an office meeting, event, or weekend brunch? We can help.
+      Contact us for custom orders and bulk pricing.
+    a.btn-secondary(href="mailto:jdoe@downtowndonuts.com") Email Downtown Donuts
