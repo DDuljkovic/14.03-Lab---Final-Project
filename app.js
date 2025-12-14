@@ -3,6 +3,9 @@ const path = require('path');
 const { dbMiddleware } = require('./bin/db');
 
 const indexRouter = require('./routes/index');
+const menuRouter = require('./routes/menu');
+const aboutRouter = require('./routes/about');
+const commentsRouter = require('./routes/comments');
 
 const app = express();
 
@@ -17,6 +20,9 @@ app.use(dbMiddleware);
 
 // routes
 app.use('/', indexRouter);
+app.use('/menu', menuRouter);
+app.use('/about', aboutRouter);
+app.use('/comments', commentsRouter);
 
 // catch 404 and render error page (no http-errors dependency)
 app.use(function (req, res, next) {

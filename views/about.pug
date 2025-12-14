@@ -1,8 +1,15 @@
-const express = require('express');
-const router = express.Router();
+extends layout
 
-router.get('/', (req, res) => {
-  res.render('about', { title: 'About Us' });
-});
+block content
+  section.section
+    h1 About Downtown Donuts
+    p.
+      Downtown Donuts is a small, family-owned donut and coffee shop that has
+      served the downtown community since 1992.
+    p.
+      This prototype uses placeholder text and layout to demonstrate design,
+      navigation, and responsiveness while following brand guidelines.
 
-module.exports = router;
+  section.section.highlight
+    h2 Visit Us
+    p 123 Main Street · Open daily 6:00am – 2:00pm

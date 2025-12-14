@@ -25,7 +25,10 @@ block content
           li.comment
             h3.comment-author= c.name
             p.comment-message= c.message
-            p.comment-meta= c.created_at.toLocaleString ? c.created_at.toLocaleString() : c.created_at
+
+            form(method="POST", action=`/comments/delete/${c.id}`)
+              button.btn-secondary(type="submit") Delete
+
   else
     section.section
       p.small-text No comments yet. Be the first to say hello!
